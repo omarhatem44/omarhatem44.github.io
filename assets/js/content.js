@@ -1,0 +1,275 @@
+/* =====================================================================
+   content.js — every word on the site lives here.
+   Edit this file only to change text, links, numbers or images.
+   Numbers come from the READMEs of the linked repositories and the CV.
+   ===================================================================== */
+window.SITE = {
+  profile: {
+    name: "Omar Hatem Mohamed",
+    firstName: "Omar",
+    wordmark: "omar",
+    role: ["Machine Learning", "& AI Engineer"],
+    email: "oellaban03@gmail.com",
+    github: "https://github.com/omarhatem44",
+    linkedin: "https://www.linkedin.com/in/omar-hatem-mohamed",
+    resume: "assets/docs/Omar_Hatem_Mohamed_CV.pdf",
+    location: "Greater Cairo, Egypt",
+    timeZone: "Africa/Cairo",
+    portrait: "assets/img/portrait.webp", // transparent background
+  },
+
+  nav: [
+    { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
+    { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
+    { label: "Journey", href: "#journey" },
+    { label: "Contact", href: "#contact" },
+  ],
+
+  hero: {
+    label: "01 — Omar Hatem",
+    cta: "See my work",
+    note: "I turn raw data into machine learning systems that run in production, measured, tested and explained.",
+    ghost: "OMAR HATEM",
+  },
+
+  why: {
+    label: "Why me",
+    title: ["Code that", "earns real", "results"],
+    body: "Every model ships with a clear metric, tests and a live endpoint, so the result can be checked, not just claimed.",
+    counters: [
+      { pos: "tl", value: 0.96, decimals: 2, prefix: "", suffix: "", caption: "AUC on ~1,800 heart-sound recordings at Lumenex Health" },
+      { pos: "tr", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML systems deployed end to end, from training to a live API" },
+      { pos: "bl", value: 3, decimals: 0, prefix: "", suffix: "", caption: "ML internships, plus a part-time AI engineer role" },
+      { pos: "br", value: 5, decimals: 0, prefix: "", suffix: "", caption: "Certifications from DeepLearning.AI and DataCamp" },
+    ],
+  },
+
+  about: {
+    label: "About me",
+    statement: [
+      { t: "I'm Omar, a machine learning engineer who takes models from " },
+      { t: "raw data to production", em: true },
+      { t: ", and proves they work with numbers." },
+    ],
+    paragraph:
+      "I build the full pipeline: data cleaning, model selection, experiment tracking with MLflow and DVC, tests in CI, Docker, Kubernetes and a live API on AWS. My strongest work is in forecasting, predictive maintenance and medical AI, where a missed case costs real money or real health.",
+    facts: [
+      { value: "3 + 1", caption: "Internships + part-time AI role" },
+      { value: "2023 — 2027", caption: "B.Sc. Computer Science" },
+      { value: "Very Good", caption: "Grade to date" },
+      { value: "ML · MLOps", caption: "Models, pipelines, deployment" },
+    ],
+  },
+
+  work: {
+    label: "Selected work",
+    center: "Now screening",
+    intro: ["Things I've", "built"],
+    items: [
+      {
+        title: "SalesCast",
+        tag: "Forecasting · MLOps",
+        image: "assets/img/work/cover-salescast.webp",
+        text: "Demand forecasting platform that picks the best model by itself, detects drift and retrains through Airflow.",
+        href: "https://github.com/omarhatem44/SalesCast-Demand-Forecasting-Platform",
+      },
+      {
+        title: "PredictAI",
+        tag: "Predictive maintenance",
+        image: "assets/img/work/cover-predictai.webp",
+        text: "Catches 325 of 339 machine failures with a single false alarm, and explains every prediction with SHAP.",
+        href: "https://github.com/omarhatem44/PredictAI-Machine-Failure-Prediction-Predictive-Maintenance-",
+      },
+      {
+        title: "Motor Sound Monitor",
+        tag: "Audio ML · Anomaly detection",
+        image: "assets/img/work/cover-motor.webp",
+        text: "Detects motor faults from sound alone at 0.947 ROC-AUC, trained only on healthy recordings.",
+        href: "https://github.com/omarhatem44/motor-sound-anomaly",
+      },
+      {
+        title: "PulmoAI",
+        tag: "Medical imaging · MLOps",
+        image: "assets/img/work/cover-pulmo.webp",
+        text: "Classifies chest CT scans at 86.27% accuracy, served over HTTPS with Docker, Kubernetes and CI/CD to AWS.",
+        href: "https://github.com/omarhatem44/End-to-end-Chest-Cancer-Classification-",
+      },
+      {
+        title: "Freight Rate Prediction",
+        tag: "Pricing · Gradient boosting",
+        image: "assets/img/work/cover-freight.webp",
+        text: "Prices freight loads with 54% less error than the rate-per-mile baseline, trained on 47,408 cleaned loads.",
+        href: "https://github.com/omarhatem44/Freight-rate-challenge_",
+      },
+    ],
+  },
+
+  projects: {
+    label: "Core projects",
+    items: [
+      {
+        id: "salescast",
+        tag: "Forecasting · MLOps",
+        title: "SalesCast",
+        tagline: "Know tomorrow's demand before it arrives.",
+        built:
+          "A forecasting platform that benchmarks every model on identical windows, ships the winner, monitors drift with Evidently and retrains automatically through Airflow, all behind an autoscaling Kubernetes API.",
+        stats: [
+          { v: "0.162", k: "RMSPE, auto-selected XGBoost" },
+          { v: "−76%", k: "LSTM error after my fix (0.996 → 0.234)" },
+          { v: "2 → 10", k: "API replicas in ~45 s under load" },
+        ],
+        stack: "XGBoost · LSTM · MLflow · Evidently · Airflow · Kubernetes",
+        code: "https://github.com/omarhatem44/SalesCast-Demand-Forecasting-Platform",
+        demo: "https://salescast.duckdns.org",
+        visual: "forecast",
+        url: "salescast.duckdns.org",
+      },
+      {
+        id: "predictai",
+        tag: "Predictive maintenance · Industrial AI",
+        title: "PredictAI",
+        tagline: "Know which machine will fail before it does.",
+        built:
+          "Predicts machine failure from live sensor readings where only 3.4% of records are failures, explains every prediction with SHAP, and runs as a Dockerized HTTPS API on AWS EC2.",
+        stats: [
+          { v: "325 / 339", k: "Failures caught" },
+          { v: "0.997", k: "Precision, one false alarm" },
+          { v: "0.974", k: "ROC-AUC" },
+        ],
+        stack: "XGBoost · SHAP · DVC · MLflow · Flask · Docker · AWS EC2",
+        code: "https://github.com/omarhatem44/PredictAI-Machine-Failure-Prediction-Predictive-Maintenance-",
+        demo: "",
+        visual: "heatmap",
+        url: "predictai / risk-board",
+      },
+      {
+        id: "motor",
+        tag: "Audio ML · Anomaly detection",
+        title: "Motor Sound",
+        tagline: "Hear the fault before the motor breaks.",
+        built:
+          "Learns the sound of a healthy motor from 66 log-mel features, then raises an alarm and names the frequency band that changed. No fault labels needed.",
+        stats: [
+          { v: "0.947", k: "Mean ROC-AUC" },
+          { v: "82%", k: "Faults caught at zero false alarms" },
+          { v: "48", k: "Tests in CI, Python 3.10 – 3.12" },
+        ],
+        stack: "Python · librosa · NumPy · Streamlit · pytest · GitHub Actions",
+        code: "https://github.com/omarhatem44/motor-sound-anomaly",
+        demo: "",
+        visual: "spectrum",
+        url: "motor-sound-monitor",
+      },
+      {
+        id: "dht",
+        tag: "Healthcare AI · LLM + RAG",
+        title: "Digital Health Twin",
+        tagline: "A risk score that explains itself.",
+        built:
+          "Predicts cardiovascular risk, retrieves similar patients with FAISS and writes a plain-language clinical note with LLaMA 3.3 70B. Champion/challenger models in MLflow, live on Hugging Face.",
+        stats: [
+          { v: "0.98", k: "ROC-AUC" },
+          { v: "0.93", k: "Recall" },
+          { v: "Live", k: "Hugging Face Spaces" },
+        ],
+        stack: "XGBoost · FAISS · LLaMA 3.3 · FastAPI · MLflow · DVC",
+        code: "https://github.com/omarhatem44/digital-health-twin",
+        demo: "https://omarhatem33-digital-health-twin2.hf.space/",
+        visual: "twin",
+        url: "digital-health-twin.hf.space",
+      },
+    ],
+  },
+
+  skills: {
+    label: "Skills",
+    title: ["The stack, ", "in your hands"],
+    hint: "Pick them up. Throw them around.",
+    groups: [
+      { id: "core", name: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "Bash", "Linux"] },
+      {
+        id: "ml",
+        name: "Machine learning",
+        items: ["scikit-learn", "XGBoost", "LightGBM", "PyTorch", "TensorFlow", "Keras", "SHAP", "OpenCV", "librosa", "LangChain", "FAISS", "LLMs"],
+      },
+      {
+        id: "ops",
+        name: "MLOps & tools",
+        items: ["Docker", "Kubernetes", "MLflow", "DVC", "Airflow", "FastAPI", "Flask", "GitHub Actions", "AWS", "Streamlit", "pytest", "Git"],
+      },
+    ],
+  },
+
+  journey: {
+    label: "Journey",
+    title: ["Education ", "and experience"],
+    items: [
+      {
+        year: "2023",
+        range: "2023 — 2027",
+        title: "B.Sc. Computer Science",
+        org: "Modern Academy for Computer Science, Cairo",
+        text: "Grade to date: Very Good. Graduating July 2027, with three ML internships already completed.",
+      },
+      {
+        year: "2024",
+        range: "Jun — Dec 2024",
+        title: "AI Engineer, part-time",
+        org: "Lumenex Health · Remote",
+        text: "Reached 94% sensitivity, 91% specificity and 0.96 AUC on ~1,800 heart-sound recordings with a Mel-spectrogram CNN, and kept it accurate on noisy field audio with a U-Net denoiser.",
+      },
+      {
+        year: "2025",
+        range: "Jun — Aug 2025",
+        title: "Machine Learning Engineer Intern",
+        org: "IT Gate Academy · Cairo",
+        text: "Built end-to-end ML pipelines on operational data, from SQL joins to model selection on precision, recall and F1.",
+      },
+      {
+        year: "2026",
+        range: "Jul — Sep 2026",
+        title: "Computer Vision Engineer Intern",
+        org: "IT Gate Academy · Cairo",
+        text: "Ran three models per frame in parallel for real-time video inference, with a diagnostic mode that isolates any failing stage.",
+      },
+      {
+        year: "2026",
+        range: "Nov — Dec 2026",
+        title: "Machine Learning Intern",
+        org: "Progree · Remote",
+        text: "Selected the best of 9 imbalance strategies (recall 0.943, precision 0.971) and cut a CNN's train–validation gap from 0.73 to 0.20 points, reaching 99.37% test accuracy.",
+      },
+    ],
+  },
+
+  recognition: {
+    label: "Recognition",
+    title: ["The numbers ", "and the paper"],
+    numbersLabel: "Achievements",
+    numbers: [
+      { pre: "", value: "0.96", post: "AUC", caption: "Heart-sound classifier at Lumenex Health, on ~1,800 recordings" },
+      { pre: "", value: "325", post: "/ 339", caption: "Machine failures caught by PredictAI, with one false alarm" },
+      { pre: "−", value: "54", post: "%", caption: "Pricing error against the rate-per-mile baseline" },
+      { pre: "", value: "99.37", post: "%", caption: "CNN test accuracy during the Progree internship" },
+      { pre: "", value: "10", post: "replicas", caption: "SalesCast API autoscaled from 2 to 10 on Kubernetes in about 45 seconds" },
+    ],
+    certsLabel: "Certifications",
+    certs: [
+      { name: "Machine Learning Specialization", by: "DeepLearning.AI" },
+      { name: "Deep Learning Specialization", by: "DeepLearning.AI" },
+      { name: "Introduction to LLMs in Python", by: "DataCamp" },
+      { name: "MLOps Concepts", by: "DataCamp" },
+      { name: "Introduction to Kubernetes", by: "DataCamp" },
+    ],
+  },
+
+  contact: {
+    label: "Contact",
+    title: ["Have an idea?", "Let's build it ", "calmly."],
+    copyHint: "Click to copy",
+    copied: "Copied",
+  },
+};
