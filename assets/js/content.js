@@ -140,9 +140,9 @@ window.SITE = {
         ],
         stack: "XGBoost · LSTM · MLflow · Evidently · Airflow · Kubernetes",
         code: "https://github.com/omarhatem44/SalesCast-Demand-Forecasting-Platform",
-        demo: "https://salescast.duckdns.org",
+        demo: "",
         visual: "forecast",
-        url: "salescast.duckdns.org",
+        url: "salescast / forecast",
       },
       {
         id: "predictai",
