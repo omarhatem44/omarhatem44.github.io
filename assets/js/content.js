@@ -54,7 +54,7 @@ window.SITE = {
       { t: ", and proves they work with numbers." },
     ],
     paragraph:
-      "I'm an AI engineer intern at CheapTrip, where I fine-tune small language models that run fully on the phone and answer from real place data, with no internet. I also build full ML pipelines for forecasting, predictive maintenance, audio and medical AI, with MLflow and DVC tracking, tests in CI, Docker, Kubernetes and AWS.",
+      "At CheapTrip I fine-tuned small language models that run fully on the phone and answer from real place data, with no internet. I also build full ML pipelines for forecasting, predictive maintenance, audio and medical AI, with MLflow and DVC tracking, tests in CI, Docker, Kubernetes and AWS.",
     facts: [
       { value: "4 + 1", caption: "Internships + part-time AI role" },
       { value: "2023 — 2027", caption: "B.Sc. Computer Science" },
@@ -269,7 +269,7 @@ window.SITE = {
       },
       {
         year: "2026",
-        range: "Dec 2026 — Present",
+        range: "Dec 2026",
         title: "AI Engineer Intern",
         org: "CheapTrip · Remote",
         text: "Built an offline travel assistant into the company's Android app: small language models fine-tuned with LoRA (73% to 90% correct answers), grounded in OpenStreetMap places, with downloadable offline maps.",
