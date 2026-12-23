@@ -115,6 +115,7 @@
 .proj__text { display: grid; gap: 14px; justify-items: start; }
 .proj__tag { opacity: 0.8; font-weight: 700; }
 .proj__title { position: relative; font-size: clamp(56px, 6.6vw, 124px); line-height: 0.94; letter-spacing: -0.035em; font-weight: 550; margin-bottom: 0.22em; }
+.proj__title--long { font-size: clamp(44px, 4.8vw, 88px); margin-bottom: 0.12em; }
 .proj__reflect { position: absolute; left: 0; top: 100%; transform: scaleY(-1); transform-origin: top; opacity: 0.14; -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000); mask-image: linear-gradient(to bottom, transparent 40%, #000); pointer-events: none; white-space: nowrap; }
 .proj__tagline { font-size: clamp(20px, 1.75vw, 29px); color: var(--accent); margin-top: -4px; }
 .proj__tagline em { color: inherit; }
@@ -251,6 +252,9 @@
   .proj { position: relative; height: auto; min-height: 0; }
   .proj__grid { grid-template-columns: 1fr; margin-top: 30px; }
   .proj__window .browser { transform: none; }
+  .vis--phone { grid-template-columns: 1fr; justify-items: center; }
+  .phone__video { width: min(100%, 300px); height: auto; }
+  .phone__steps { width: 100%; gap: 12px; }
 
   .skills__head { flex-direction: column; }
   .skills__arena { height: 70svh; }

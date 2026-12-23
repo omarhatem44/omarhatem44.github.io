@@ -41,7 +41,7 @@ window.SITE = {
     counters: [
       { pos: "tl", value: 0.96, decimals: 2, prefix: "", suffix: "", caption: "AUC on ~1,800 heart-sound recordings at Lumenex Health" },
       { pos: "tr", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML systems deployed end to end, from training to a live API" },
-      { pos: "bl", value: 3, decimals: 0, prefix: "", suffix: "", caption: "ML internships, plus a part-time AI engineer role" },
+      { pos: "bl", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML internships, plus a part-time AI engineer role" },
       { pos: "br", value: 5, decimals: 0, prefix: "", suffix: "", caption: "Certifications from DeepLearning.AI and DataCamp" },
     ],
   },
@@ -56,7 +56,7 @@ window.SITE = {
     paragraph:
       "I build the full pipeline: data cleaning, model selection, experiment tracking with MLflow and DVC, tests in CI, Docker, Kubernetes and a live API on AWS. My strongest work is in forecasting, predictive maintenance and medical AI, where a missed case costs real money or real health.",
     facts: [
-      { value: "3 + 1", caption: "Internships + part-time AI role" },
+      { value: "4 + 1", caption: "Internships + part-time AI role" },
       { value: "2023 — 2027", caption: "B.Sc. Computer Science" },
       { value: "Very Good", caption: "Grade to date" },
       { value: "ML · MLOps", caption: "Models, pipelines, deployment" },
@@ -109,6 +109,30 @@ window.SITE = {
   projects: {
     label: "Core projects",
     items: [
+      {
+        id: "travel",
+        tag: "On-device LLM · RAG",
+        title: "Offline AI Travel Assistant",
+        long: true, // smaller title, no reflection
+        tagline: "Ask about a city, no internet needed.",
+        built:
+          "Built during my internship at CheapTrip, as a new part of their Android app. I fine-tuned small language models to run fully on the phone, grounded in OpenStreetMap place data, with offline maps you can download for any area.",
+        stats: [
+          { v: "73% → 90%", k: "Correct answers after LoRA (0.8B model)" },
+          { v: "13% → 2%", k: "Made-up answers" },
+          { v: "6,700+", k: "Searchable cities" },
+        ],
+        stack: "LoRA · RAG · GGUF · SQLite · Gemma 4 · Qwen 3.5 · MapLibre · Android",
+        code: "https://huggingface.co/omarhatem33/TravelModel-Qwen3.5-0.8B-GGUF",
+        codeLabel: "Model on Hugging Face",
+        demo: "",
+        visual: "phone",
+        video: "assets/video/travel-assistant-demo.mp4",
+        poster: "assets/video/travel-assistant-poster.webp",
+        videoLabel: "Screen recording: with airplane mode on, the app is asked for a zoo in Kaunas, answers on the phone, and opens the zoo on the offline map.",
+        steps: ["Airplane mode on", "Ask about a city", "The model answers on the phone", "Tap a place, see it on the offline map"],
+        url: "offline / on-device",
+      },
       {
         id: "salescast",
         tag: "Forecasting · MLOps",
@@ -212,7 +236,7 @@ window.SITE = {
         range: "2023 — 2027",
         title: "B.Sc. Computer Science",
         org: "Modern Academy for Computer Science, Cairo",
-        text: "Grade to date: Very Good. Graduating July 2027, with three ML internships already completed.",
+        text: "Grade to date: Very Good. Graduating July 2027, with four ML internships along the way.",
       },
       {
         year: "2024",
@@ -241,6 +265,13 @@ window.SITE = {
         title: "Machine Learning Intern",
         org: "Progree · Remote",
         text: "Selected the best of 9 imbalance strategies (recall 0.943, precision 0.971) and cut a CNN's train–validation gap from 0.73 to 0.20 points, reaching 99.37% test accuracy.",
+      },
+      {
+        year: "2026",
+        range: "Dec 2026 — Present",
+        title: "AI Engineer Intern",
+        org: "CheapTrip · Remote",
+        text: "Built an offline travel assistant into the company's Android app: small language models fine-tuned with LoRA, answers grounded in OpenStreetMap places, and downloadable offline maps.",
       },
     ],
   },

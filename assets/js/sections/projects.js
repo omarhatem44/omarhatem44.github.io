@@ -20,6 +20,12 @@ window.Sections.projects = function ({ gsap, isMobile }) {
     tl.from(panel.querySelectorAll(".proj__tag, .proj__title, .proj__tagline, .proj__built-label, .proj__built, .proj__stats li, .proj__stack, .proj__actions"), { opacity: 0, y: 28, stagger: 0.06 }, 0)
       .from(panel.querySelector(".browser"), { opacity: 0, y: 60, rotateY: -18, duration: 1.6 }, 0.1);
 
+    // The phone recording plays only while it is on screen (never on its own with reduced motion)
+    const video = panel.querySelector("[data-phone-video]");
+    if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.35 }).observe(video);
+    }
+
     panel.querySelectorAll("[data-draw]").forEach((path) => {
       const len = path.getTotalLength();
       gsap.set(path, { strokeDasharray: path.classList.contains("line-f") ? "5 5" : len });

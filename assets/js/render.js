@@ -200,6 +200,13 @@
     },
   };
 
+  // Real screen recording of a phone, with the steps it shows
+  visuals.phone = (it) => `
+        <div class="vis vis--phone">
+          <video class="phone__video" data-phone-video src="${esc(it.video)}" poster="${esc(it.poster)}" width="864" height="2080" muted loop playsinline controls preload="none" aria-label="${esc(it.videoLabel)}"></video>
+          <ol class="phone__steps">${it.steps.map((s, i) => `<li><span class="mono">${pad2(i + 1)}</span><p class="serif">${esc(s)}</p></li>`).join("")}</ol>
+        </div>`;
+
   function projects() {
     const P = S.projects, n = P.items.length;
     return `
@@ -210,21 +217,21 @@
             <div class="proj__grid">
               <div class="proj__text">
                 <p class="mono proj__tag">${esc(it.tag)}</p>
-                <h3 class="serif proj__title" id="proj-${it.id}">${esc(it.title)}<span class="proj__reflect" aria-hidden="true">${esc(it.title)}</span></h3>
+                <h3 class="serif proj__title${it.long ? " proj__title--long" : ""}" id="proj-${it.id}">${esc(it.title)}${it.long ? "" : `<span class="proj__reflect" aria-hidden="true">${esc(it.title)}</span>`}</h3>
                 <p class="serif proj__tagline"><em>${esc(it.tagline)}</em></p>
                 <p class="mono proj__built-label">What I built</p>
                 <p class="proj__built">${esc(it.built)}</p>
                 <ul class="proj__stats">${it.stats.map((s) => `<li><p class="serif">${esc(s.v)}</p><p class="mono">${esc(s.k)}</p></li>`).join("")}</ul>
                 <p class="mono proj__stack">${esc(it.stack)}</p>
                 <div class="proj__actions">
-                  <a class="pill" href="${esc(it.code)}" target="_blank" rel="noopener">View code ${arrow}</a>
+                  <a class="pill" href="${esc(it.code)}" target="_blank" rel="noopener">${esc(it.codeLabel || "View code")} ${arrow}</a>
                   ${it.demo ? `<a class="pill pill--ghost" href="${esc(it.demo)}" target="_blank" rel="noopener">Live demo ${arrow}</a>` : ""}
                 </div>
               </div>
               <div class="proj__window">
                 <div class="browser">
                   <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url mono">${esc(it.url)}</span></div>
-                  <div class="browser__body">${visuals[it.visual]()}</div>
+                  <div class="browser__body">${visuals[it.visual](it)}</div>
                 </div>
               </div>
             </div>

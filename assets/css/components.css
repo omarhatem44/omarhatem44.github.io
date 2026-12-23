@@ -89,6 +89,13 @@
 .vis__kv .mono { font-size: 9px; opacity: 0.5; }
 .vis__kv .serif { font-size: 26px; }
 
+.vis--phone { grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 2.4vw, 40px); align-items: center; }
+.phone__video { display: block; height: min(62svh, 640px); width: auto; aspect-ratio: 864 / 2080; border-radius: 18px; background: #0c1124; box-shadow: 0 0 0 5px #18203a, 0 18px 40px -16px rgba(0, 0, 0, 0.5); }
+.phone__steps { display: grid; gap: 18px; list-style: none; padding: 0; margin: 0; }
+.phone__steps li { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--ink-line); }
+.phone__steps .mono { font-size: 11px; opacity: 0.55; font-weight: 700; }
+.phone__steps .serif { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.2; }
+
 .vis--twin { grid-template-columns: 1fr 1.3fr; }
 .vis--twin .vis__note { grid-column: 1 / -1; }
 .twin__gauge { display: grid; justify-items: center; text-align: center; padding: 12px; border-radius: 12px; background: #fff; }
