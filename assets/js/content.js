@@ -8,7 +8,7 @@ window.SITE = {
     name: "Omar Hatem Mohamed",
     firstName: "Omar",
     wordmark: "omar",
-    role: ["Machine Learning", "& AI Engineer"],
+    role: ["AI & Machine", "Learning Engineer"],
     email: "oellaban03@gmail.com",
     github: "https://github.com/omarhatem44",
     linkedin: "https://www.linkedin.com/in/omar-hatem-mohamed",
@@ -30,17 +30,17 @@ window.SITE = {
   hero: {
     label: "01 — Omar Hatem",
     cta: "See my work",
-    note: "I turn raw data into machine learning systems that run in production, measured, tested and explained.",
+    note: "I build AI that runs on the phone and answers from real data, and ML systems that are measured, tested and explained.",
     ghost: "OMAR HATEM",
   },
 
   why: {
     label: "Why me",
     title: ["Code that", "earns real", "results"],
-    body: "Every model ships with a clear metric, tests and a live endpoint, so the result can be checked, not just claimed.",
+    body: "Every project comes with a clear number and the code or model behind it, so you can check the result.",
     counters: [
-      { pos: "tl", value: 0.96, decimals: 2, prefix: "", suffix: "", caption: "AUC on ~1,800 heart-sound recordings at Lumenex Health" },
-      { pos: "tr", value: 3, decimals: 0, prefix: "", suffix: "", caption: "ML systems taken from training to deployment: two web APIs and one Android app" },
+      { pos: "tl", value: 90, decimals: 0, prefix: "", suffix: "%", caption: "Correct answers from my on-device travel model, up from 73% before fine-tuning" },
+      { pos: "tr", value: 3, decimals: 0, prefix: "", suffix: "", caption: "AI systems taken from training to deployment: two web APIs and one Android app" },
       { pos: "bl", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML internships, plus a part-time AI engineer role" },
       { pos: "br", value: 5, decimals: 0, prefix: "", suffix: "", caption: "Certifications from DeepLearning.AI and DataCamp" },
     ],
@@ -49,17 +49,17 @@ window.SITE = {
   about: {
     label: "About me",
     statement: [
-      { t: "I'm Omar, a machine learning engineer who takes models from " },
-      { t: "raw data to production", em: true },
+      { t: "I'm Omar, an AI and machine learning engineer who takes models from " },
+      { t: "raw data to real use", em: true },
       { t: ", and proves they work with numbers." },
     ],
     paragraph:
-      "I build the full pipeline: data cleaning, model selection, experiment tracking with MLflow and DVC, tests in CI, Docker, Kubernetes and a live API on AWS. My strongest work is in forecasting, predictive maintenance and medical AI, where a missed case costs real money or real health.",
+      "I'm an AI engineer intern at CheapTrip, where I fine-tune small language models that run fully on the phone and answer from real place data, with no internet. I also build full ML pipelines for forecasting, predictive maintenance, audio and medical AI, with MLflow and DVC tracking, tests in CI, Docker, Kubernetes and AWS.",
     facts: [
       { value: "4 + 1", caption: "Internships + part-time AI role" },
       { value: "2023 — 2027", caption: "B.Sc. Computer Science" },
       { value: "Very Good", caption: "Grade to date" },
-      { value: "ML · MLOps", caption: "Models, pipelines, deployment" },
+      { value: "AI · MLOps", caption: "On-device AI, pipelines, deployment" },
     ],
   },
 
@@ -67,7 +67,15 @@ window.SITE = {
     label: "Selected work",
     center: "Now screening",
     intro: ["Things I've", "built"],
+    // Same projects, names and order as projects.items below
     items: [
+      {
+        title: "Offline AI Travel Assistant",
+        tag: "On-device LLM · RAG",
+        image: "assets/img/work/cover-travel.webp",
+        text: "Answers questions about a city on the phone with no internet, and shows the places on an offline map. Built at CheapTrip.",
+        href: "https://huggingface.co/omarhatem33/TravelModel-Qwen3.5-0.8B-GGUF",
+      },
       {
         title: "SalesCast",
         tag: "Forecasting · MLOps",
@@ -77,13 +85,13 @@ window.SITE = {
       },
       {
         title: "PredictAI",
-        tag: "Predictive maintenance",
+        tag: "Predictive maintenance · Industrial AI",
         image: "assets/img/work/cover-predictai.webp",
         text: "Catches 54 of 68 machine failures in data it never saw, and explains every prediction with SHAP.",
         href: "https://github.com/omarhatem44/PredictAI-Machine-Failure-Prediction-Predictive-Maintenance-",
       },
       {
-        title: "Motor Sound Monitor",
+        title: "Motor Sound",
         tag: "Audio ML · Anomaly detection",
         image: "assets/img/work/cover-motor.webp",
         text: "Detects motor faults from sound alone at 0.947 ROC-AUC on synthetic audio, trained only on healthy recordings.",
@@ -106,7 +114,6 @@ window.SITE = {
         id: "travel",
         tag: "On-device LLM · RAG",
         title: "Offline AI Travel Assistant",
-        long: true, // smaller title, no reflection
         tagline: "Ask about a city, no internet needed.",
         built:
           "Built during my internship at CheapTrip, as a new part of their Android app. I fine-tuned small language models to run fully on the phone, grounded in OpenStreetMap place data, with offline maps you can download for any area.",
@@ -150,7 +157,7 @@ window.SITE = {
         title: "PredictAI",
         tagline: "Know which machine will fail before it does.",
         built:
-          "Predicts machine failure from live sensor readings where only 3.4% of records are failures, explains every prediction with SHAP, and runs as a Dockerized HTTPS API on AWS EC2.",
+          "Predicts machine failure from live sensor readings where only 3.4% of records are failures, explains every prediction with SHAP, and was deployed as a Dockerized HTTPS API on AWS EC2.",
         stats: [
           { v: "54 / 68", k: "Failures caught in unseen test data" },
           { v: "26", k: "False alarms in 1,932 healthy records" },
@@ -178,7 +185,25 @@ window.SITE = {
         code: "https://github.com/omarhatem44/motor-sound-anomaly",
         demo: "",
         visual: "spectrum",
-        url: "motor-sound-monitor",
+        url: "motor-sound / monitor",
+      },
+      {
+        id: "freight",
+        tag: "Pricing · Gradient boosting",
+        title: "Freight Rate Prediction",
+        tagline: "The fair rate for every load.",
+        built:
+          "Prices truckloads from distance, equipment, lane and date. One command cleans the data, trains the models and scores them on the latest 20% of dates, which they never saw in training.",
+        stats: [
+          { v: "−54%", k: "Percentage error vs rate-per-mile" },
+          { v: "5.26%", k: "Average error on unseen dates" },
+          { v: "47,408", k: "Loads after cleaning" },
+        ],
+        stack: "LightGBM · scikit-learn · pandas · NumPy · Matplotlib",
+        code: "https://github.com/omarhatem44/Freight-rate-challenge_",
+        demo: "",
+        visual: "rates",
+        url: "freight-rate / holdout",
       },
     ],
   },
@@ -188,11 +213,12 @@ window.SITE = {
     title: ["The stack, ", "in your hands"],
     hint: "Pick them up. Throw them around.",
     groups: [
+      { id: "llm", name: "LLMs & on-device AI", items: ["LLMs", "LoRA", "RAG", "GGUF", "llama.cpp", "Hugging Face", "LangChain", "FAISS", "SQLite"] },
       { id: "core", name: "Languages & data", items: ["Python", "SQL", "Pandas", "NumPy", "Bash", "Linux"] },
       {
         id: "ml",
         name: "Machine learning",
-        items: ["scikit-learn", "XGBoost", "LightGBM", "PyTorch", "TensorFlow", "Keras", "SHAP", "OpenCV", "librosa", "LangChain", "FAISS", "LLMs"],
+        items: ["scikit-learn", "XGBoost", "LightGBM", "PyTorch", "TensorFlow", "Keras", "SHAP", "OpenCV", "librosa"],
       },
       {
         id: "ops",
@@ -246,7 +272,7 @@ window.SITE = {
         range: "Dec 2026 — Present",
         title: "AI Engineer Intern",
         org: "CheapTrip · Remote",
-        text: "Built an offline travel assistant into the company's Android app: small language models fine-tuned with LoRA, answers grounded in OpenStreetMap places, and downloadable offline maps.",
+        text: "Built an offline travel assistant into the company's Android app: small language models fine-tuned with LoRA (73% to 90% correct answers), grounded in OpenStreetMap places, with downloadable offline maps.",
       },
     ],
   },
@@ -256,9 +282,10 @@ window.SITE = {
     title: ["The numbers ", "and the paper"],
     numbersLabel: "Achievements",
     numbers: [
+      { pre: "", value: "90", post: "%", caption: "Correct answers from the offline travel model at CheapTrip, up from 73% before fine-tuning" },
       { pre: "", value: "0.96", post: "AUC", caption: "Heart-sound classifier at Lumenex Health, on ~1,800 recordings" },
       { pre: "", value: "54", post: "/ 68", caption: "Machine failures caught by PredictAI in test data it never saw" },
-      { pre: "−", value: "54", post: "%", caption: "Pricing error against the rate-per-mile baseline" },
+      { pre: "−", value: "54", post: "%", caption: "Freight pricing error against the rate-per-mile baseline" },
       { pre: "", value: "99.37", post: "%", caption: "CNN test accuracy during the Progree internship" },
       { pre: "", value: "10", post: "replicas", caption: "SalesCast API autoscaled from 2 to 10 on Kubernetes in about 45 seconds" },
     ],

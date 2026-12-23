@@ -20,7 +20,7 @@ window.Sections.skills = function ({ reduced }) {
 
   const radiusFor = (el, w) => {
     const base = gsapClamp(30, 64, w / 24);
-    const kind = el.classList.contains("ball--core") ? 1.12 : el.classList.contains("ball--ml") ? 1 : 0.94;
+    const kind = el.classList.contains("ball--llm") ? 1.12 : el.classList.contains("ball--core") ? 1.06 : el.classList.contains("ball--ml") ? 1 : 0.94;
     const len = Math.min(1.25, 0.85 + el.textContent.length * 0.03);
     return Math.round(base * kind * len);
   };

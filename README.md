@@ -1,6 +1,6 @@
 # Omar Hatem Mohamed — Portfolio
 
-Personal portfolio of a machine learning & AI engineer. A static site: plain HTML, CSS and JavaScript, no build step.
+Personal portfolio of an AI & machine learning engineer. A static site: plain HTML, CSS and JavaScript, no build step.
 
 **Live:** https://omarhatem44.github.io
 

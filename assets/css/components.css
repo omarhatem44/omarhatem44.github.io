@@ -51,9 +51,9 @@
 
 /* ---------- project visuals (inside the browser) ---------- */
 .vis { display: grid; gap: 14px; }
-.vis__head { display: flex; justify-content: space-between; align-items: center; }
+.vis__head { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
 .vis__head .mono { font-size: 11px; opacity: 0.7; font-weight: 700; }
-.vis__badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; }
+.vis__badge { white-space: nowrap; font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; }
 .vis__note { font-size: 9px; opacity: 0.4; letter-spacing: 0.1em; }
 
 .vis__chart { width: 100%; height: auto; }
@@ -96,16 +96,12 @@
 .phone__steps .mono { font-size: 11px; opacity: 0.55; font-weight: 700; }
 .phone__steps .serif { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.2; }
 
-.vis--twin { grid-template-columns: 1fr 1.3fr; }
-.vis--twin .vis__note { grid-column: 1 / -1; }
-.twin__gauge { display: grid; justify-items: center; text-align: center; padding: 12px; border-radius: 12px; background: #fff; }
-.twin__gauge svg { width: 100%; max-width: 170px; }
-.twin__gauge .track { fill: none; stroke: #e4e0d6; stroke-width: 9; stroke-linecap: round; }
-.twin__gauge .value { fill: none; stroke: var(--sky-deep); stroke-width: 9; stroke-linecap: round; }
-.twin__gauge .serif { font-size: 44px; margin-top: -18px; }
-.twin__gauge .serif span { font-size: 22px; }
-.twin__gauge .mono { font-size: 9px; opacity: 0.55; }
-.twin__list { display: grid; gap: 8px; align-content: start; }
-.twin__list .mono, .twin__note .mono { font-size: 9px; opacity: 0.55; }
-.twin__row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--ink-line); }
-.twin__note { grid-column: 1 / -1; padding: 14px; border-radius: 12px; background: var(--sky-4); font-size: 13px; display: grid; gap: 6px; }
+.vis--rates { gap: 26px; }
+.rates { display: grid; gap: 12px; }
+.rates .mono { font-size: 11px; opacity: 0.6; font-weight: 700; }
+.rate { display: grid; grid-template-columns: 100px minmax(0, 1fr) 84px; gap: 12px; align-items: center; font-size: 14px; }
+.rate i { height: 22px; width: var(--w); border-radius: 5px; background: #cfc9bb; }
+.rate b { font-size: 26px; font-weight: 550; text-align: right; }
+.rate.is-win { font-weight: 650; }
+.rate.is-win i { background: linear-gradient(90deg, var(--sky-deep), var(--accent)); }
+.rate.is-win b { color: var(--sky-deep); }

@@ -26,11 +26,11 @@
   /* ---------- hero ---------- */
   function hero() {
     const p = S.profile, h = S.hero;
-    const cards = S.work.items.concat(S.work.items).slice(0, 6);
+    const cards = S.work.items; // one card per project, evenly spaced
     return `
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__stage" aria-hidden="true">
-        <div class="hero__ring" data-hero-ring>
+        <div class="hero__ring" data-hero-ring style="--n:${cards.length}">
           ${cards.map((c, i) => `<figure class="hero__card" style="--i:${i}"><img src="${esc(c.image)}" alt="" loading="eager" decoding="async"/></figure>`).join("")}
         </div>
       </div>
@@ -162,7 +162,7 @@
       ];
       return `
         <div class="vis vis--heatmap">
-          <div class="vis__head"><p class="mono">Failure risk · last 10 readings</p><p class="vis__badge">Live</p></div>
+          <div class="vis__head"><p class="mono">Failure risk · last 10 readings</p><p class="vis__badge">5 machines</p></div>
           <div class="heat">
             ${rows.map((r, ri) => `<p class="mono heat__row">${r}</p>${levels[ri].map((l) => `<i class="heat__cell l${l}"></i>`).join("")}`).join("")}
           </div>
@@ -183,19 +183,14 @@
           <p class="vis__note mono">Based on the Streamlit dashboard in the repo.</p>
         </div>`;
     },
-    twin() {
+    rates() {
+      const row = (k, v, max, txt, win) => `<div class="rate${win ? " is-win" : ""}"><span>${k}</span><i style="--w:${(v / max) * 100}%"></i><b class="serif">${txt}</b></div>`;
       return `
-        <div class="vis vis--twin">
-          <div class="twin__gauge">
-            <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="track"/><path d="M10 64 A50 50 0 0 1 110 64" class="value" pathLength="100" style="stroke-dasharray:72 100"/></svg>
-            <p class="serif">72<span>%</span></p><p class="mono">Cardiovascular risk</p>
-          </div>
-          <div class="twin__list">
-            <p class="mono">Similar patients · FAISS</p>
-            ${[["#1043", "0.94"], ["#0871", "0.91"], ["#2210", "0.89"]].map(([id, s]) => `<div class="twin__row"><span>Patient ${id}</span><span>${s}</span></div>`).join("")}
-          </div>
-          <div class="twin__note"><p class="mono">LLM note</p><p>High blood pressure and cholesterol drive most of this score. Similar patients improved with…</p></div>
-          <p class="vis__note mono">Illustration. Sample values, not a real patient.</p>
+        <div class="vis vis--rates">
+          <div class="vis__head"><p class="mono">Holdout · latest 20% of dates</p><p class="vis__badge">LightGBM</p></div>
+          <div class="rates"><p class="mono">Average error (MAPE)</p>${row("Rate per mile", 11.44, 11.44, "11.44%")}${row("My model", 5.26, 11.44, "5.26%", true)}</div>
+          <div class="rates"><p class="mono">Large misses (RMSE)</p>${row("Rate per mile", 423.93, 423.93, "$424")}${row("My model", 311.32, 423.93, "$311", true)}</div>
+          <p class="vis__note mono">Scores from the repo README.</p>
         </div>`;
     },
   };
@@ -217,11 +212,11 @@
             <div class="proj__grid">
               <div class="proj__text">
                 <p class="mono proj__tag">${esc(it.tag)}</p>
-                <h3 class="serif proj__title${it.long ? " proj__title--long" : ""}" id="proj-${it.id}">${esc(it.title)}${it.long ? "" : `<span class="proj__reflect" aria-hidden="true">${esc(it.title)}</span>`}</h3>
+                <h3 class="serif proj__title" id="proj-${it.id}">${esc(it.title)}</h3>
                 <p class="serif proj__tagline"><em>${esc(it.tagline)}</em></p>
                 <p class="mono proj__built-label">What I built</p>
                 <p class="proj__built">${esc(it.built)}</p>
-                <ul class="proj__stats${it.long ? " proj__stats--long" : ""}">${it.stats.map((s) => `<li><p class="serif">${esc(s.v)}</p><p class="mono">${esc(s.k)}</p></li>`).join("")}</ul>
+                <ul class="proj__stats">${it.stats.map((s) => `<li><p class="serif">${esc(s.v)}</p><p class="mono">${esc(s.k)}</p></li>`).join("")}</ul>
                 <p class="mono proj__stack">${esc(it.stack)}</p>
                 <div class="proj__actions">
                   <a class="pill" href="${esc(it.code)}" target="_blank" rel="noopener">${esc(it.codeLabel || "View code")} ${arrow}</a>
