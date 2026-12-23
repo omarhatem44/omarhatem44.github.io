@@ -221,7 +221,7 @@
                 <p class="serif proj__tagline"><em>${esc(it.tagline)}</em></p>
                 <p class="mono proj__built-label">What I built</p>
                 <p class="proj__built">${esc(it.built)}</p>
-                <ul class="proj__stats">${it.stats.map((s) => `<li><p class="serif">${esc(s.v)}</p><p class="mono">${esc(s.k)}</p></li>`).join("")}</ul>
+                <ul class="proj__stats${it.long ? " proj__stats--long" : ""}">${it.stats.map((s) => `<li><p class="serif">${esc(s.v)}</p><p class="mono">${esc(s.k)}</p></li>`).join("")}</ul>
                 <p class="mono proj__stack">${esc(it.stack)}</p>
                 <div class="proj__actions">
                   <a class="pill" href="${esc(it.code)}" target="_blank" rel="noopener">${esc(it.codeLabel || "View code")} ${arrow}</a>
