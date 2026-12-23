@@ -90,13 +90,6 @@ window.SITE = {
         href: "https://github.com/omarhatem44/motor-sound-anomaly",
       },
       {
-        title: "PulmoAI",
-        tag: "Medical imaging · MLOps",
-        image: "assets/img/work/cover-pulmo.webp",
-        text: "Classifies chest CT scans at 86.27% accuracy, served over HTTPS with Docker, Kubernetes and CI/CD to AWS.",
-        href: "https://github.com/omarhatem44/End-to-end-Chest-Cancer-Classification-",
-      },
-      {
         title: "Freight Rate Prediction",
         tag: "Pricing · Gradient boosting",
         image: "assets/img/work/cover-freight.webp",
@@ -186,24 +179,6 @@ window.SITE = {
         demo: "",
         visual: "spectrum",
         url: "motor-sound-monitor",
-      },
-      {
-        id: "dht",
-        tag: "Healthcare AI · LLM + RAG",
-        title: "Digital Health Twin",
-        tagline: "A risk score that explains itself.",
-        built:
-          "Predicts cardiovascular risk, retrieves similar patients with FAISS and writes a plain-language clinical note with LLaMA 3.3 70B. Champion/challenger models in MLflow, live on Hugging Face.",
-        stats: [
-          { v: "0.98", k: "ROC-AUC" },
-          { v: "0.93", k: "Recall" },
-          { v: "Live", k: "Hugging Face Spaces" },
-        ],
-        stack: "XGBoost · FAISS · LLaMA 3.3 · FastAPI · MLflow · DVC",
-        code: "https://github.com/omarhatem44/digital-health-twin",
-        demo: "https://omarhatem33-digital-health-twin2.hf.space/",
-        visual: "twin",
-        url: "digital-health-twin.hf.space",
       },
     ],
   },
