@@ -40,7 +40,7 @@ window.SITE = {
     body: "Every model ships with a clear metric, tests and a live endpoint, so the result can be checked, not just claimed.",
     counters: [
       { pos: "tl", value: 0.96, decimals: 2, prefix: "", suffix: "", caption: "AUC on ~1,800 heart-sound recordings at Lumenex Health" },
-      { pos: "tr", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML systems deployed end to end, from training to a live API" },
+      { pos: "tr", value: 3, decimals: 0, prefix: "", suffix: "", caption: "ML systems taken from training to deployment: two web APIs and one Android app" },
       { pos: "bl", value: 4, decimals: 0, prefix: "", suffix: "", caption: "ML internships, plus a part-time AI engineer role" },
       { pos: "br", value: 5, decimals: 0, prefix: "", suffix: "", caption: "Certifications from DeepLearning.AI and DataCamp" },
     ],
@@ -79,14 +79,14 @@ window.SITE = {
         title: "PredictAI",
         tag: "Predictive maintenance",
         image: "assets/img/work/cover-predictai.webp",
-        text: "Catches 325 of 339 machine failures with a single false alarm, and explains every prediction with SHAP.",
+        text: "Catches 54 of 68 machine failures in data it never saw, and explains every prediction with SHAP.",
         href: "https://github.com/omarhatem44/PredictAI-Machine-Failure-Prediction-Predictive-Maintenance-",
       },
       {
         title: "Motor Sound Monitor",
         tag: "Audio ML · Anomaly detection",
         image: "assets/img/work/cover-motor.webp",
-        text: "Detects motor faults from sound alone at 0.947 ROC-AUC, trained only on healthy recordings.",
+        text: "Detects motor faults from sound alone at 0.947 ROC-AUC on synthetic audio, trained only on healthy recordings.",
         href: "https://github.com/omarhatem44/motor-sound-anomaly",
       },
       {
@@ -152,9 +152,9 @@ window.SITE = {
         built:
           "Predicts machine failure from live sensor readings where only 3.4% of records are failures, explains every prediction with SHAP, and runs as a Dockerized HTTPS API on AWS EC2.",
         stats: [
-          { v: "325 / 339", k: "Failures caught" },
-          { v: "0.997", k: "Precision, one false alarm" },
-          { v: "0.974", k: "ROC-AUC" },
+          { v: "54 / 68", k: "Failures caught in unseen test data" },
+          { v: "26", k: "False alarms in 1,932 healthy records" },
+          { v: "0.972", k: "ROC-AUC, AI4I 2020 test split" },
         ],
         stack: "XGBoost · SHAP · DVC · MLflow · Flask · Docker · AWS EC2",
         code: "https://github.com/omarhatem44/PredictAI-Machine-Failure-Prediction-Predictive-Maintenance-",
@@ -170,7 +170,7 @@ window.SITE = {
         built:
           "Learns the sound of a healthy motor from 66 log-mel features, then raises an alarm and names the frequency band that changed. No fault labels needed.",
         stats: [
-          { v: "0.947", k: "Mean ROC-AUC" },
+          { v: "0.947", k: "Mean ROC-AUC, synthetic audio" },
           { v: "82%", k: "Faults caught at zero false alarms" },
           { v: "48", k: "Tests in CI, Python 3.10 – 3.12" },
         ],
@@ -257,7 +257,7 @@ window.SITE = {
     numbersLabel: "Achievements",
     numbers: [
       { pre: "", value: "0.96", post: "AUC", caption: "Heart-sound classifier at Lumenex Health, on ~1,800 recordings" },
-      { pre: "", value: "325", post: "/ 339", caption: "Machine failures caught by PredictAI, with one false alarm" },
+      { pre: "", value: "54", post: "/ 68", caption: "Machine failures caught by PredictAI in test data it never saw" },
       { pre: "−", value: "54", post: "%", caption: "Pricing error against the rate-per-mile baseline" },
       { pre: "", value: "99.37", post: "%", caption: "CNN test accuracy during the Progree internship" },
       { pre: "", value: "10", post: "replicas", caption: "SalesCast API autoscaled from 2 to 10 on Kubernetes in about 45 seconds" },
